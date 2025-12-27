@@ -1,0 +1,19 @@
+
+flutter_native_splash:
+  color: "#ffffff"
+  image: assets/images/Frame_2.png
+  branding: assets/images/Group 30.png
+  branding_bottom_padding: 24
+  color_dark: "#202020"
+  image_dark: assets/images/Frame_2.png
+  branding_dark: assets/images/Group 30.png
+
+  android_12:
+    image: assets/images/Frame_2.png
+
+    icon_background_color: "#ffffff"
+    image_dark: assets/images/Frame_2.png
+
+    icon_background_color_dark: "#202020"
+
+  web: false
