@@ -15,6 +15,13 @@ abstract final class ImagePath {
       '${_basePath}HadithCardBackGroundWhite.png';
 
   static const String intro1 = '${_basePath}Intro_1.png';
+  static const String mus7af = '${_basePath}mus7af.png';
+  static const String hadithIc = '${_basePath}hadthIc.png';
+  static const String seb7a = '${_basePath}seb7a.png';
+  static const String img_sur_number_frame = '${_basePath}img_sur_number_frame.png';
+  static const String radioIc= '${_basePath}radio_1.png';
+  static const String time= '${_basePath}time.png';
+
   static const String kabba = '${_basePath}kabba.png';
   static const String moonlight = '${_basePath}moonlight.jpg';
 

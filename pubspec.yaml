@@ -59,10 +59,10 @@ flutter:
   uses-material-design: true
 
   # To add assets to your application, add an assets section, like this:
-assets:
-  - assets/images/
-  - assets/files/quran/
-  - assets/files/hadeth/
+  assets:
+    - assets/images/
+    - assets/files/quran/
+    - assets/files/hadeth/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
@@ -75,10 +75,15 @@ assets:
   # "family" key with the font family name, and a "fonts" key with a
   # list giving the asset and other descriptors for the font. For
   # example:
-fonts:
-  - family: janna
-    fonts:
-      - asset: assets/font/Janna_LT_Bold.ttf
+  fonts:
+    - family: janna
+      fonts:
+        - asset: assets/font/Janna_LT_Bold.ttf
+
+    - family: kamali
+      fonts:
+        - asset: assets/font/KamaliRegular-xR725.otf
+
   #       - asset: fonts/Schyler-Italic.ttf
   #         style: italic
   #   - family: Trajan Pro
