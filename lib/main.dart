@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:islamy/screens/quraan_view.dart';
 
 
 import 'screens/home.dart';
@@ -17,6 +18,10 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
 home: Home(),
+      routes:{
+  QuraanView.rootName:(context)=> QuraanView()
+
+    } ,
 
     );
   }

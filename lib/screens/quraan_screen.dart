@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:islamy/screens/quraan_view.dart';
 import 'package:islamy/utilities/colors.dart';
 import 'package:islamy/utilities/image_paths.dart';
 import 'package:islamy/utilities/text_styel.dart';
@@ -83,37 +84,71 @@ class _QuraanScreenState extends State<QuraanScreen> {
                 ),
               ),
               SizedBox(
-                  child: ListView.separated(shrinkWrap: true,
-                    physics:NeverScrollableScrollPhysics(),
-                    padding: EdgeInsets.all(0),
-                    itemCount: suraDetails.length,
+                child: ListView.separated(
+                  shrinkWrap: true,
+                  physics: NeverScrollableScrollPhysics(),
+                  padding: EdgeInsets.all(0),
+                  itemCount: suraDetails.length,
 
-                    itemBuilder: (context, index) {
-                      return Card(color: AppColors.gold,
-                          child: ListTile(
-                        leading: Stack(children:[ Image.asset(ImagePath.img_sur_number_frame)
-                          ,
-                        Positioned(top:17, left:22,child:
-                        Text(suraDetails[index].suraNo,
-                          style: AppStyles.Boldwhite14,))]),
-                            title: Column(crossAxisAlignment:CrossAxisAlignment.start,children: [Text(suraDetails[index].tileEn,
-                              style: AppStyles.Boldwhite14.copyWith(fontSize: 18),),
-                              Text("${suraDetails[index].suraVerses} Verses",
-                                style: AppStyles.Boldwhite14.copyWith(fontSize: 18),)],
-                            ),trailing: Text(suraDetails[index].titleAr,style: AppStyles.Boldwhite14.copyWith(fontSize: 18),),
-                      )
-
-                      );
-                    },
-                    separatorBuilder: (context, index) {
-                      return Divider(thickness: 1,height: 0,indent: 20,      // space from the left
-                        endIndent: 20, );
-                    },
-
-                  )
-
-              )
-
+                  itemBuilder: (context, index) {
+                    return InkWell(
+                      onTap: () {
+                        Navigator.pushNamed(context, QuraanView.rootName,
+                          arguments:suraDetails[index]
+                        );
+                      },
+                      child: Card(
+                        color: AppColors.gold,
+                        child: ListTile(
+                          leading: Stack(
+                            children: [
+                              Image.asset(ImagePath.img_sur_number_frame),
+                              Positioned(
+                                top: 17,
+                                left: 22,
+                                child: Text(
+                                  suraDetails[index].suraNo,
+                                  style: AppStyles.Boldwhite14,
+                                ),
+                              ),
+                            ],
+                          ),
+                          title: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                suraDetails[index].tileEn,
+                                style: AppStyles.Boldwhite14.copyWith(
+                                  fontSize: 18,
+                                ),
+                              ),
+                              Text(
+                                "${suraDetails[index].suraVerses} Verses",
+                                style: AppStyles.Boldwhite14.copyWith(
+                                  fontSize: 18,
+                                ),
+                              ),
+                            ],
+                          ),
+                          trailing: Text(
+                            suraDetails[index].titleAr,
+                            style: AppStyles.Boldwhite14.copyWith(fontSize: 18),
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                  separatorBuilder: (context, index) {
+                    return Divider(
+                      thickness: 1,
+                      height: 0,
+                      indent: 20,
+                      // space from the left
+                      endIndent: 20,
+                    );
+                  },
+                ),
+              ),
             ],
           ),
         ),
