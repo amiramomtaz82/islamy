@@ -21,7 +21,7 @@ class Home extends StatefulWidget {
 }
 
 class _HomeState extends State<Home> {
-  int selectedIndex = 0;
+  int selectedIndex = 1;
   List <Widget> screens=[ QuraanScreen(),
   HadethScreen(),SebhaScreen(),RadioScreen(),TimeScreen()];
 @override

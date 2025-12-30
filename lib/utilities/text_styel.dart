@@ -11,4 +11,7 @@ abstract final class AppStyles {
   static const TextStyle Boldwhite14=TextStyle(fontSize: 14,fontWeight: FontWeight.w700,color: AppColors.white,fontFamily: "janna");
 
   static const TextStyle BoldGold60=TextStyle(fontSize:60,fontWeight: FontWeight.w700,color: AppColors.gold,fontFamily: "kamali");
+  static const TextStyle Boldblack16=TextStyle(fontSize: 16,fontWeight: FontWeight.w700,color: AppColors.black,fontFamily: "janna");
+  static const TextStyle Boldblack20=TextStyle(fontSize: 20,fontWeight: FontWeight.w700,color: AppColors.black,fontFamily: "janna");
+
   }
