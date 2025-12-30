@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:islamy/screens/quraan_view.dart';
 import 'package:islamy/utilities/colors.dart';
 import 'package:islamy/utilities/image_paths.dart';
 import 'package:islamy/utilities/text_styel.dart';
 import 'package:islamy/widgets/Lists.dart';
 
+import '../widgets/saveAndLoad.dart';
 import '../widgets/sura_data.dart';
 import '../widgets/textField.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class QuraanScreen extends StatefulWidget {
   const QuraanScreen({super.key});
@@ -16,9 +19,12 @@ class QuraanScreen extends StatefulWidget {
 }
 
 class _QuraanScreenState extends State<QuraanScreen> {
+
   void initState() {
     // TODO: implement initState
     super.initState();
+
+
     suraDetails = List.generate(nameAr.length, (index) {
       return SuraData(
         suraVerses: versesNo[index],
@@ -27,6 +33,11 @@ class _QuraanScreenState extends State<QuraanScreen> {
         suraNo: "${index + 1}",
       );
     });
+    loadSuraFromPerefrences();
+    setState(() {
+
+    });
+
   }
 
   @override
@@ -59,8 +70,28 @@ class _QuraanScreenState extends State<QuraanScreen> {
               ),
               Padding(
                 padding: const EdgeInsets.all(8.0),
-                child: TextfieldQuraan(),
-              ),
+                child:
+                TextfieldQuraan(onSearch:  (query) {
+    if (query
+        .trim()
+        .isEmpty) {
+    filteredSuraList = suraDetails;
+    }
+
+    else {
+    filteredSuraList = suraDetails.where((e) {
+    return  e.tileEn.toLowerCase().contains(query.toLowerCase())||
+    e.titleAr.contains(query);
+    }).toList();
+    }setState(() {
+
+    });
+    })
+
+
+  ),
+
+
 
               SizedBox(height: 10),
 
@@ -73,7 +104,17 @@ class _QuraanScreenState extends State<QuraanScreen> {
                   style: AppStyles.Boldwhite14.copyWith(fontSize: 16),
                 ),
               ),
-              MostRecent(),
+              if (mostRecentSuraList.isNotEmpty)SizedBox(
+      height: 140,
+      width: 410,
+          child: ListView.builder(
+          scrollDirection: Axis.horizontal,
+      itemCount: mostRecentSuraList.length,
+      itemBuilder:
+          (context, index) => MostRecent(suraData:mostRecentSuraList[index])
+    ),
+    ),
+
               Container(
                 padding: EdgeInsets.all(8),
                 width: double.infinity,
@@ -83,22 +124,31 @@ class _QuraanScreenState extends State<QuraanScreen> {
                   style: AppStyles.Boldwhite14.copyWith(fontSize: 16),
                 ),
               ),
-              SizedBox(
+            SizedBox(
                 child: ListView.separated(
                   shrinkWrap: true,
                   physics: NeverScrollableScrollPhysics(),
                   padding: EdgeInsets.all(0),
-                  itemCount: suraDetails.length,
+                  itemCount: filteredSuraList.length,
 
                   itemBuilder: (context, index) {
                     return InkWell(
-                      onTap: () {
-                        Navigator.pushNamed(context, QuraanView.rootName,
-                          arguments:suraDetails[index]
+                      onTap: () async{
+
+                        saveSuraToSharedPreferences(filteredSuraList[index]);
+                        await Navigator.pushNamed(
+                          context,
+                          QuraanView.rootName,
+                          arguments: filteredSuraList[index],
                         );
+                        // this block of code will be executed when user return back to this screen
+                        loadSuraFromPerefrences();
+                        setState(() {
+
+                        });
                       },
                       child: Card(
-                        color: AppColors.gold,
+                        color: AppColors.black,
                         child: ListTile(
                           leading: Stack(
                             children: [
@@ -107,7 +157,7 @@ class _QuraanScreenState extends State<QuraanScreen> {
                                 top: 17,
                                 left: 22,
                                 child: Text(
-                                  suraDetails[index].suraNo,
+                                  filteredSuraList[index].suraNo,
                                   style: AppStyles.Boldwhite14,
                                 ),
                               ),
@@ -117,13 +167,13 @@ class _QuraanScreenState extends State<QuraanScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                suraDetails[index].tileEn,
+                                filteredSuraList[index].tileEn,
                                 style: AppStyles.Boldwhite14.copyWith(
                                   fontSize: 18,
                                 ),
                               ),
                               Text(
-                                "${suraDetails[index].suraVerses} Verses",
+                                "${filteredSuraList[index].suraVerses} Verses",
                                 style: AppStyles.Boldwhite14.copyWith(
                                   fontSize: 18,
                                 ),
@@ -131,7 +181,7 @@ class _QuraanScreenState extends State<QuraanScreen> {
                             ],
                           ),
                           trailing: Text(
-                            suraDetails[index].titleAr,
+                            filteredSuraList[index].titleAr,
                             style: AppStyles.Boldwhite14.copyWith(fontSize: 18),
                           ),
                         ),
@@ -155,4 +205,6 @@ class _QuraanScreenState extends State<QuraanScreen> {
       ),
     );
   }
+
+
 }

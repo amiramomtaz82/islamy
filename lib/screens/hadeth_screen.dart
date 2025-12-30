@@ -90,9 +90,7 @@ hadethLiens.removeAt(0);
 String content= hadethLiens.join();
 
 
-print (title);
-print (content);
-print("------------------------------");
+
 
 hadithList.add(HadethDM(title,content,i));
 }

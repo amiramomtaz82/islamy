@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:islamy/widgets/saveAndLoad.dart';
 
 import '../utilities/colors.dart';
 import '../utilities/image_paths.dart';
@@ -22,36 +23,33 @@ class SuraData {
 
 }
 class MostRecent extends StatelessWidget {
-  const MostRecent({super.key});
+  final SuraData suraData;
+  const MostRecent({super.key,required this.suraData});
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: 140,
-      width: 410,
-      child: ListView.builder(
-        scrollDirection: Axis.horizontal,
-        itemCount: 10,
-        itemBuilder:
-            (context, index) => Container(margin:EdgeInsets.only(right: 16),
-          padding: EdgeInsets.all(8),
-          decoration: BoxDecoration(color: AppColors.gold),
-          child: Row(
+    return Container(margin:EdgeInsets.only(right: 16),
+      padding: EdgeInsets.all(8),
+      decoration: BoxDecoration(color: AppColors.gold),
+      child: Row(
+        children: [
+          Column(crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
-              Column(crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  Text(suraDetails[index].titleAr),
-                  Text(suraDetails[index].tileEn),
-                  Text("${suraDetails[index].suraVerses} Verses"),
-                ],
-              ),SizedBox(width: 30,),
-
-              Image.asset(ImagePath.quranSura),
+              Text(suraData.tileEn),
+              Text(suraData.titleAr),
+              Text("${suraData.suraVerses} Verses"),
             ],
-          ),
-        ),
+          ),SizedBox(width: 30,),
+
+          Image.asset(ImagePath.quranSura),
+        ],
       ),
     );
   }
+
 }
+
+
+
+
