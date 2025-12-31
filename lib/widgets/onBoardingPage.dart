@@ -25,14 +25,14 @@ class OnBoardingPage extends StatelessWidget {
 
 
 
-        const SizedBox(height: 10),
 
-        Image.asset(image,width: 398,height: 415,),
+
+        Image.asset(image,width: 388,height: 370,),
         const SizedBox(height: 5,),
          Text(lineOne,style:AppStyles.BoldGold16),
-        const SizedBox(height: 20,),
-         Text(lineTwo,style:AppStyles.BoldGold16,),
         const SizedBox(height: 5,),
+         Text(lineTwo,style:AppStyles.BoldGold16,),
+
 
 
 

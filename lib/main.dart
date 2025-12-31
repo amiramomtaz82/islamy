@@ -19,9 +19,11 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-home: SebhaScreen(),
+home: OnBoardingScreen(),
       routes:{
-  QuraanView.rootName:(context)=> QuraanView()
+  QuraanView.rootName:(context)=> QuraanView(),
+      "home":(context)=> Home()
+
 
     } ,
 

@@ -14,24 +14,28 @@ class OnBoardingScreen extends StatefulWidget {
 }
 
 class _OnBoardingScreenState extends State<OnBoardingScreen> {
-  PageController controller =PageController();
-  int currentIndex= 0;
+  PageController controller = PageController();
+  int currentIndex = 0;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
         backgroundColor: AppColors.black,
 
         body: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 16),
+            padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 2),
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [Image.asset(ImagePath.islayLogo,width: 291,height: 171,),
-                SizedBox(height: 600,
+              children: [
+                Image.asset(ImagePath.islayLogo, width: 291, height: 140,),
+                SizedBox(height: 540,
                   child: PageView.builder(
                       controller: controller,
-                      onPageChanged: (index){currentIndex=index;
-                      setState(() {
+                      onPageChanged: (index) {
+                        currentIndex = index;
+                        setState(() {
 
-                      });},
+                        });
+                      },
                       itemCount: onBoardingList.length,
                       itemBuilder: (context, i) =>
                           OnBoardingPage(lineOne: onBoardingList[i].lineOne,
@@ -41,32 +45,44 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
 
 
                   ),
+
                 ),
+                if (currentIndex == 4)MaterialButton(onPressed: () {
+                  Navigator.pushNamed(
+                      context,
+
+                      "home");
+                  setState(() {
+
+                  });
+                }
+
+                    , child: Container(width: 70, height: 30,
+                        decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(30),
+                            color: AppColors.gold),
+                        child: Center(child: Text(
+                            "start", style: AppStyles.Boldblack16)))),
                 Row(
                   children: [
-                  IconButton( onPressed: () {if (currentIndex > 0) {
-        controller.previousPage(
-        duration: const Duration(milliseconds: 400),
-        curve: Curves.easeInOut,
+                    IconButton(onPressed: () {
+                      if (currentIndex > 0) {
+                        controller.previousPage(
+                          duration: const Duration(milliseconds: 400),
+                          curve: Curves.easeInOut,
 
-        );setState(() {
+                        );
+                        setState(() {
 
-        });
-        }}, icon: const Text("Back",style:AppStyles.BoldGold16)),
-                  const Spacer(flex: 2,),
+                        });
+                      }
+                    }, icon: const Text("Back", style: AppStyles.BoldGold16)),
+                    const Spacer(flex: 2,),
 
-                  Padding(
-                    padding: const EdgeInsets.all(2.0),
-                    child:(currentIndex != 0)? Icon(Icons.circle,size:10,color: AppColors.gold,):
-                    Container(width: 20,
-                      height: 10,
-                      decoration: BoxDecoration(
-                        color: AppColors.gold,
-                        borderRadius: BorderRadius.circular(50),
-                      ),),
-                  ), Padding(
+                    Padding(
                       padding: const EdgeInsets.all(2.0),
-                      child:(currentIndex != 1)? Icon(Icons.circle,size:10,color: AppColors.gold,):
+                      child: (currentIndex != 0) ? Icon(
+                        Icons.circle, size: 10, color: AppColors.gold,) :
                       Container(width: 20,
                         height: 10,
                         decoration: BoxDecoration(
@@ -75,7 +91,8 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                         ),),
                     ), Padding(
                       padding: const EdgeInsets.all(2.0),
-                      child:(currentIndex != 2)? Icon(Icons.circle,size:10,color: AppColors.gold,):
+                      child: (currentIndex != 1) ? Icon(
+                        Icons.circle, size: 10, color: AppColors.gold,) :
                       Container(width: 20,
                         height: 10,
                         decoration: BoxDecoration(
@@ -84,7 +101,8 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                         ),),
                     ), Padding(
                       padding: const EdgeInsets.all(2.0),
-                      child:(currentIndex != 3)? Icon(Icons.circle,size:10,color: AppColors.gold,):
+                      child: (currentIndex != 2) ? Icon(
+                        Icons.circle, size: 10, color: AppColors.gold,) :
                       Container(width: 20,
                         height: 10,
                         decoration: BoxDecoration(
@@ -93,7 +111,18 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                         ),),
                     ), Padding(
                       padding: const EdgeInsets.all(2.0),
-                      child:(currentIndex != 4)? Icon(Icons.circle,size:10,color: AppColors.gold,):
+                      child: (currentIndex != 3) ? Icon(
+                        Icons.circle, size: 10, color: AppColors.gold,) :
+                      Container(width: 20,
+                        height: 10,
+                        decoration: BoxDecoration(
+                          color: AppColors.gold,
+                          borderRadius: BorderRadius.circular(50),
+                        ),),
+                    ), Padding(
+                      padding: const EdgeInsets.all(2.0),
+                      child: (currentIndex != 4) ? Icon(
+                        Icons.circle, size: 10, color: AppColors.gold,) :
                       Container(width: 20,
                         height: 10,
                         decoration: BoxDecoration(
@@ -102,21 +131,20 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                         ),),
                     ),
 
-                  const Spacer(flex: 2,),
-                  IconButton(onPressed: () {
+                    const Spacer(flex: 2,),
+                    IconButton(onPressed: () {
+                      if (currentIndex < onBoardingList.length - 1) {
+                        controller.nextPage(
+                          duration: const Duration(milliseconds: 400),
+                          curve: Curves.easeInOut,
+                        );
+                        setState(() {
 
-                    if (currentIndex < onBoardingList.length - 1) {
-                      controller.nextPage(
-                        duration: const Duration(milliseconds: 400),
-                        curve: Curves.easeInOut,
-                      );
-                      setState(() {
+                        });
+                      }
+                    }, icon: const Text("Next", style: AppStyles.BoldGold16,)),
 
-                      });
-                    }
-                  }, icon: const Text("Next",style:AppStyles.BoldGold16 ,)),
-
-                ],)
+                  ],)
               ],
             )
         )

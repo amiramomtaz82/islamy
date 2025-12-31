@@ -62,7 +62,7 @@ class _HadethScreenState extends State<HadethScreen> {
 
                   },
                   options: CarouselOptions(
-                    height:600,
+                    height:500,
                     autoPlay: false,
                     enlargeCenterPage: true,
 

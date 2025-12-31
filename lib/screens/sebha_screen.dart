@@ -31,7 +31,9 @@ class _SebhaScreenState extends State<SebhaScreen> {
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Image.asset(ImagePath.islayLogo),
+            Image.asset(ImagePath.islayLogo,height: 160,
+
+            ),
             Container(
               width: double.infinity,
               child: Center(

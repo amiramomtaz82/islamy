@@ -22,6 +22,7 @@ class Home extends StatefulWidget {
 
 class _HomeState extends State<Home> {
   int selectedIndex = 0;
+  String routeName= "home";
   List <Widget> screens=[ QuraanScreen(),
   HadethScreen(),SebhaScreen(),RadioScreen(),TimeScreen()];
 @override
