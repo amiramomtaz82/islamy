@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:islamy/screens/onBoardingScreen.dart';
 import 'package:islamy/screens/quraan_view.dart';
+import 'package:islamy/screens/sebha_screen.dart';
 
 
 import 'screens/home.dart';
@@ -18,7 +19,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-home: OnBoardingScreen(),
+home: SebhaScreen(),
       routes:{
   QuraanView.rootName:(context)=> QuraanView()
 

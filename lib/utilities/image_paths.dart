@@ -36,7 +36,9 @@ abstract final class ImagePath {
 
   static const String shape04 = '${_basePath}Shape-04.png';
   static const String shape07 = '${_basePath}Shape-07.png';
-
+  static const String Maskgroup = '${_basePath}Mask group.png';
+  static const String seb7a_1= '${_basePath}seb7a_1.png';
+  static const String SebhaBody= '${_basePath}SebhaBody 1.png';
   static const String womanReadingQuran =
       '${_basePath}silhouette-woman-reading-quran.jpg';
 
