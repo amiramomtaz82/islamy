@@ -45,6 +45,10 @@ abstract final class ImagePath {
 
   static const String hassan =
       '${_basePath}vertical-shot-hassan.jpg';
+  static const String islayLogo =
+      '${_basePath}islayLogo.png';
+  static const String welcom =
+      '${_basePath}welcom.png';
 
   static const String welcome = '${_basePath}welcome.png';
 }
