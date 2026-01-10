@@ -7,7 +7,7 @@ import 'package:islamy/utilities/text_styel.dart';
 import 'package:islamy/widgets/Lists.dart';
 
 import '../widgets/saveAndLoad.dart';
-import '../widgets/sura_data.dart';
+import '../widgets/most_recent.dart';
 import '../widgets/textField.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 

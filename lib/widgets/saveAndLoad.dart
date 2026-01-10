@@ -1,5 +1,5 @@
 import 'package:islamy/widgets/Lists.dart';
-import 'package:islamy/widgets/sura_data.dart';
+import 'package:islamy/widgets/most_recent.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 List <SuraData> mostRecentSuraList=[];

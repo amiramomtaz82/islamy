@@ -5,7 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:islamy/utilities/colors.dart';
 import 'package:islamy/utilities/image_paths.dart';
 import 'package:islamy/utilities/text_styel.dart';
-import 'package:islamy/widgets/sura_data.dart';
+import 'package:islamy/widgets/most_recent.dart';
 
 import '../widgets/Lists.dart';
 

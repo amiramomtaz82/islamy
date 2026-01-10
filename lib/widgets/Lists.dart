@@ -1,5 +1,5 @@
 
-import 'package:islamy/widgets/sura_data.dart';
+import 'package:islamy/widgets/most_recent.dart';
 
 List <SuraData> suraDetails =[];
 

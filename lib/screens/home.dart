@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:islamy/screens/quraan_screen.dart';
 import 'package:islamy/widgets/Lists.dart';
-import 'package:islamy/widgets/sura_data.dart';
+import 'package:islamy/widgets/most_recent.dart';
 import 'package:islamy/screens/radio_screen.dart';
 import 'package:islamy/screens/sebha_screen.dart';
 import 'package:islamy/screens/time_screen.dart';
