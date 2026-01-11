@@ -62,7 +62,8 @@ class _HadethScreenState extends State<HadethScreen> {
 
                   },
                   options: CarouselOptions(
-                    height:500,
+                    height:MediaQuery.of(context).size.height * 0.6
+                    ,
                     autoPlay: false,
                     enlargeCenterPage: true,
 

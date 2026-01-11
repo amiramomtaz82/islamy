@@ -25,6 +25,8 @@ class _QuraanViewState extends State<QuraanView> {
   void initState() {
     // TODO: implement initState
     super.initState();
+    // this function be called once after the build function
+    // as i need the build function to get surData info
     WidgetsBinding.instance.addPostFrameCallback((_){
       readFile();
     });
